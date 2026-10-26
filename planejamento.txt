@@ -1,0 +1,23 @@
+=====================================================================
+PLANEJAMENTO DE TAREFAS - OUTUBRO E INÍCIO DE NOVEMBRO (ESTÁGIO)
+
+[ ] PROJETO L.A.B.E.L. - MOTOR ETL
+- Continuar com a manutenção do motor ETL (OCR/Regex).
+- Ajustar captura de dados caso apareçam novos formatos de laudo.
+- Monitorar inserções no banco de dados para evitar erros.
+
+[ ] PROJETO SOCRATES - BACKEND & DB
+- Organizar e normalizar o banco de dados do Socrates.
+- Preparar tabelas para controle de usuários, perfis e laudos gerados.
+
+[X] PROJETO SOCRATES - FRONTEND
+- Criar a tela de login.
+- Gerenciar a autenticação e rotas protegidas no sistema. 
+
+[ ] INTEGRAÇÕES & AUTOMAÇÕES (SOCRATES)
+- Buscar forma de puxar os cursos do portal do Santa Maria (via API ou Web Scraping).
+- Preparar a automação do Google Drive: monitorar pasta para puxar PDFs automaticamente assim que a API paga do Gemini for liberada.
+
+[ ] UNIFICAÇÃO DOS SISTEMAS
+- Juntar ambos os projetos (Socrates e L.A.B.E.L.) em uma única plataforma web.
+- Aproveitar as estruturas de interface e backend (Node/React/Python) para criar um portal único para o RH.
