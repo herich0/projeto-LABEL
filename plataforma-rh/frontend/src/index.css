@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Yaldevi:wght@400;500;600;700&display=swap');
+
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+
+html,
+body,
+#root {
+  margin: 0;
+
+  width: 100%;
+  min-width: 100%;
+
+  min-height: 100vh;
+}
+
+
+/* =========================
+   PÁGINA
+========================= */
+
+html {
+  background: #EBEFF7;
+}
+
+
+body {
+  margin: 0;
+
+  min-width: 320px;
+  min-height: 100vh;
+
+  font-family:
+    'Yaldevi',
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  background: #EBEFF7;
+
+  color: #001C2F;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =========================
+   ELEMENTOS DE FORMULÁRIO
+========================= */
+
+button,
+input {
+  font: inherit;
+}

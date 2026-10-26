@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  mysql-label:
+    image: mysql:8.0
+    container_name: mysql-label
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: label_db
+    ports:
+      - "3306:3306"
+
+  postgres-socrates:
+    image: postgres:15
+    container_name: postgres-socrates
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: PostgreSQL
+      POSTGRES_DB: socrates
+    ports:
+      - "5432:5432"

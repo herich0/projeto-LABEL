@@ -1,0 +1,1385 @@
+/* =========================
+   VARIÁVEIS
+========================= */
+
+:root {
+  --navy: #001C2F;
+  --blue: #0074FF;
+
+  --background: #EBEFF7;
+  --white: #FFFFFF;
+
+  --text: #183042;
+  --muted: #667085;
+
+  --border: #D7DEEA;
+  --border-light: #E7EBF1;
+
+  --soft-blue: #F2F7FF;
+}
+
+
+/* =========================
+   ESTRUTURA GERAL
+========================= */
+
+.app {
+  min-height: 100vh;
+
+  background:
+    radial-gradient(circle at 50% 0%,
+      rgba(0, 116, 255, 0.055),
+      transparent 26%),
+    var(--background);
+
+  color: var(--navy);
+}
+
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.topo {
+  min-height: 82px;
+
+  display: grid;
+  grid-template-columns: 190px 1fr 190px;
+
+  align-items: center;
+
+  padding: 15px 30px;
+
+  background: var(--navy);
+
+  border-bottom: 2px solid var(--blue);
+
+  box-shadow:
+    0 4px 18px rgba(0, 28, 47, 0.16);
+}
+
+
+.logo {
+  justify-self: start;
+
+  width: auto;
+  height: 34px;
+
+  max-width: 180px;
+
+  object-fit: contain;
+}
+
+
+.topo h1 {
+  grid-column: 2;
+
+  margin: 0;
+
+  color: var(--white);
+
+  font-size: clamp(17px, 2vw, 26px);
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  text-align: center;
+
+  white-space: nowrap;
+}
+
+
+.topo h1 span:first-child {
+  font-weight: 700;
+}
+
+
+.separador {
+  margin: 0 9px;
+
+  color: var(--blue);
+}
+
+
+/* =========================
+   CONTEÚDO DA BIBLIOTECA
+========================= */
+
+.biblioteca {
+  width: 100%;
+
+  max-width: 1500px;
+
+  margin: 0 auto;
+
+  padding: 38px 34px 50px;
+}
+
+
+/* =========================
+   TOPO DA BIBLIOTECA
+========================= */
+
+.biblioteca-topo {
+  width: 100%;
+
+  margin-bottom: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+
+/* =========================
+   CAMPO DE BUSCA
+========================= */
+
+.campo-busca {
+  width: 100%;
+  max-width: 520px;
+
+  height: 48px;
+
+  padding: 0 16px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  background: var(--white);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  box-shadow:
+    0 3px 10px rgba(0, 28, 47, 0.04);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.campo-busca:focus-within {
+  border-color: var(--blue);
+
+  box-shadow:
+    0 0 0 3px rgba(0, 116, 255, 0.10);
+}
+
+
+.campo-busca svg {
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+
+  color: #7A8899;
+}
+
+
+.campo-busca input {
+  width: 100%;
+
+  padding: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--navy);
+
+  font-size: 15px;
+}
+
+
+.campo-busca input::placeholder {
+  color: #98A2B3;
+}
+
+
+/* =========================
+   BOTÃO ADICIONAR PDF
+========================= */
+
+.botao-adicionar {
+  min-height: 46px;
+
+  padding: 0 18px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  border: 1px solid var(--blue);
+  border-radius: 9px;
+
+  background: var(--navy);
+
+  color: var(--white);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 12px rgba(0, 28, 47, 0.12);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.botao-adicionar span {
+  font-size: 21px;
+  font-weight: 400;
+
+  line-height: 1;
+}
+
+
+.botao-adicionar:hover {
+  background: var(--blue);
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 6px 15px rgba(0, 116, 255, 0.20);
+}
+
+
+.botao-adicionar:active {
+  transform: translateY(0);
+}
+
+
+/* =========================
+   PAINEL PRINCIPAL
+========================= */
+
+.biblioteca-painel {
+  width: 100%;
+
+  height: 522px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+
+  background: var(--white);
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  box-shadow:
+    0 14px 34px rgba(0, 28, 47, 0.07);
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  scrollbar-gutter: stable;
+}
+
+
+/* =========================
+   COLUNAS
+========================= */
+
+.coluna-biblioteca {
+  min-width: 0;
+
+  padding: 28px 30px 32px;
+}
+
+
+.divisor-biblioteca {
+  width: 1px;
+
+  background:
+    linear-gradient(transparent,
+      var(--border),
+      var(--border),
+      transparent);
+}
+
+
+/* =========================
+   TÍTULO DAS COLUNAS
+========================= */
+
+.titulo-coluna {
+  min-height: 63px;
+
+  margin-bottom: 23px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  border-bottom: 1px solid var(--border-light);
+
+  position: sticky;
+  top: 0;
+  z-index: 5;
+
+  background: var(--white);
+}
+
+
+.titulo-coluna h2 {
+  margin: 0 0 2px;
+
+  color: var(--navy);
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+
+.titulo-coluna p {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   LISTA DOS RELATÓRIOS
+========================= */
+
+.lista-relatorios {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+}
+
+
+/* =========================
+   ITEM DO RELATÓRIO
+========================= */
+
+.item-relatorio {
+  width: 100%;
+
+  min-height: 68px;
+
+  padding: 11px 14px;
+
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 22px;
+
+  align-items: center;
+
+  gap: 12px;
+
+  border: 1px solid var(--border-light);
+  border-radius: 9px;
+
+  background: var(--white);
+
+  color: var(--navy);
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+button.item-relatorio:hover:not(:disabled) {
+  border-color: #BBD6FF;
+
+  background: #F8FBFF;
+
+  transform: none;
+
+  box-shadow:
+    0 5px 14px rgba(0, 28, 47, 0.055);
+}
+
+
+/* ITEM EXEMPLO SEM PDF */
+
+button.item-relatorio:disabled {
+  cursor: default;
+
+  opacity: 1;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+
+/* =========================
+   ÍCONE PDF
+========================= */
+
+.icone-pdf {
+  width: 39px;
+  height: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 7px;
+
+  background: var(--soft-blue);
+
+  color: var(--blue);
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.4px;
+}
+
+
+/* =========================
+   DADOS DO RELATÓRIO
+========================= */
+
+.dados-relatorio {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+
+.dados-relatorio strong {
+  overflow: hidden;
+
+  color: var(--navy);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.dados-relatorio small {
+  overflow: hidden;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  font-weight: 400;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================
+   SETA DO ITEM
+========================= */
+
+.seta-relatorio {
+  color: #98A2B3;
+
+  font-size: 24px;
+  font-weight: 300;
+
+  text-align: center;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+button.item-relatorio:hover:not(:disabled) .seta-relatorio {
+  color: var(--blue);
+
+  transform: translateX(2px);
+}
+
+
+/* =========================
+   AGUARDANDO PROCESSAMENTO
+========================= */
+
+.item-relatorio.aguardando {
+  cursor: default;
+
+  background: #FBFCFE;
+
+  border-style: dashed;
+
+  transform: none;
+  
+  box-shadow: none;
+}
+
+.item-relatorio.aguardando:hover {
+  border-color: var(--border-light);
+  background: #FBFCFE;
+  transform: none;
+  box-shadow: none;
+}
+
+
+.item-relatorio.aguardando .icone-pdf {
+  background: #F3F4F6;
+
+  color: #98A2B3;
+}
+
+
+.item-relatorio.aguardando small {
+  color: #8A94A4;
+}
+
+
+.status-aguardando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #F0A000;
+
+  font-size: 27px;
+
+  line-height: 1;
+}
+
+
+/* =========================
+   MODAL - FUNDO
+========================= */
+
+.modal-fundo {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  padding: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0, 28, 47, 0.48);
+
+  backdrop-filter: blur(3px);
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+  width: 100%;
+  max-width: 520px;
+
+  overflow: hidden;
+
+  background: var(--white);
+
+  border: 1px solid rgba(215, 222, 234, 0.9);
+  border-radius: 14px;
+
+  box-shadow:
+    0 24px 65px rgba(0, 28, 47, 0.24);
+}
+
+
+/* =========================
+   CABEÇALHO DO MODAL
+========================= */
+
+.modal-cabecalho {
+  padding: 23px 25px 19px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  border-bottom: 1px solid var(--border-light);
+}
+
+
+.modal-cabecalho h2 {
+  margin: 0 0 5px;
+
+  color: var(--navy);
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+
+.modal-cabecalho p {
+  max-width: 380px;
+
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+
+/* =========================
+   BOTÃO FECHAR MODAL
+========================= */
+
+.modal-fechar {
+  width: 28px;
+  height: 28px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #F1F3F6;
+
+  color: #667085;
+
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+.modal-fechar:hover {
+  background: #FFE5E5;
+
+  color: #B42318;
+}
+
+
+/* =========================
+   CONTEÚDO DO MODAL
+========================= */
+
+.modal-conteudo {
+  padding: 23px 25px;
+}
+
+
+/* =========================
+   CAMPO NOME
+========================= */
+
+.campo-label {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  color: var(--navy);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+.campo-label input {
+  width: 100%;
+  height: 44px;
+
+  padding: 0 13px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  outline: none;
+
+  background: var(--white);
+
+  color: var(--navy);
+
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.campo-label input:focus {
+  border-color: var(--blue);
+
+  box-shadow:
+    0 0 0 3px rgba(0, 116, 255, 0.10);
+}
+
+
+.campo-label input::placeholder {
+  color: #A3ACB9;
+}
+
+
+/* =========================
+   ÁREA DE UPLOAD
+========================= */
+
+.upload-area {
+  margin-top: 21px;
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 13px;
+
+  border: 1px dashed #B9C6D5;
+  border-radius: 10px;
+
+  background: #FAFBFD;
+}
+
+
+.upload-area>p {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   SELECIONAR PDF
+========================= */
+
+.botao-selecionar-pdf {
+  min-width: 150px;
+  height: 40px;
+
+  padding: 0 16px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--blue);
+  border-radius: 7px;
+
+  background: var(--white);
+
+  color: var(--blue);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+.botao-selecionar-pdf:hover {
+  background: var(--blue);
+
+  color: var(--white);
+}
+
+
+.botao-selecionar-pdf input {
+  display: none;
+}
+
+
+/* =========================
+   ARQUIVO SELECIONADO
+========================= */
+
+.arquivo-modal {
+  width: 100%;
+
+  min-height: 37px;
+
+  padding: 7px 9px 7px 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  background: var(--white);
+
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+}
+
+
+.arquivo-modal>span {
+  min-width: 0;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.arquivo-modal button {
+  width: 22px;
+  height: 22px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #EEF1F5;
+
+  color: #667085;
+
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+.arquivo-modal button:hover {
+  background: #FFE5E5;
+
+  color: #B42318;
+}
+
+
+/* =========================
+   MENSAGEM DE ERRO
+========================= */
+
+.mensagem-erro {
+  margin: 17px auto 0;
+
+  padding: 10px 13px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  background: #FFF5F5;
+
+  border: 1px solid #F3CDCD;
+  border-radius: 7px;
+
+  color: #9B2C2C;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+.icone-erro {
+  width: 20px;
+  height: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #D64545;
+
+  color: var(--white);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* =========================
+   AÇÕES DO MODAL
+========================= */
+
+.modal-acoes {
+  padding: 17px 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  background: #FAFBFC;
+
+  border-top: 1px solid var(--border-light);
+}
+
+
+.botao-cancelar,
+.botao-confirmar {
+  min-height: 40px;
+
+  padding: 0 17px;
+
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.botao-confirmar:disabled {
+  background: #b8c1cc;
+  border-color: #b8c1cc;
+  color: #ffffff;
+
+  cursor: not-allowed;
+
+  opacity: 0.75;
+
+  pointer-events: none;
+}
+
+
+.botao-cancelar {
+  border: 1px solid var(--border);
+
+  background: var(--white);
+
+  color: var(--muted);
+}
+
+
+.botao-cancelar:hover {
+  background: #F2F4F7;
+
+  color: var(--navy);
+}
+
+
+.botao-confirmar {
+  border: 1px solid var(--blue);
+
+  background: var(--blue);
+
+  color: var(--white);
+}
+
+
+.botao-confirmar:hover {
+  background: #0065DE;
+
+  border-color: #0065DE;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================
+   RESPONSIVO - NOTEBOOK
+========================= */
+
+@media (max-width: 1100px) {
+
+  .topo {
+    grid-template-columns: 150px 1fr 150px;
+
+    padding: 15px 22px;
+  }
+
+
+  .logo {
+    height: 30px;
+
+    max-width: 145px;
+  }
+
+
+  .biblioteca {
+    padding:
+      32px 22px 45px;
+  }
+
+
+  .coluna-biblioteca {
+    padding:
+      25px 22px 30px;
+  }
+
+}
+
+
+/* =========================
+   RESPONSIVO - TABLET
+========================= */
+
+@media (max-width: 850px) {
+
+  .topo {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: auto;
+
+    padding: 15px 20px;
+  }
+
+
+  .logo {
+    height: 29px;
+  }
+
+
+  .topo h1 {
+    font-size: 20px;
+
+    white-space: normal;
+  }
+
+
+  .biblioteca-topo {
+    align-items: stretch;
+
+    flex-direction: column;
+  }
+
+
+  .campo-busca {
+    max-width: none;
+  }
+
+
+  .botao-adicionar {
+    width: 100%;
+  }
+
+  .botao-adicionar:disabled {
+    background: #b7c3cc;
+    color: white;
+    opacity: 0.8;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+
+  .biblioteca-painel {
+    grid-template-columns: 1fr;
+
+    min-height: auto;
+  }
+
+
+  .divisor-biblioteca {
+    width: 100%;
+    height: 1px;
+
+    background:
+      linear-gradient(90deg,
+        transparent,
+        var(--border),
+        transparent);
+  }
+
+}
+
+
+/* =========================
+   RESPONSIVO - CELULAR
+========================= */
+
+@media (max-width: 560px) {
+
+  .biblioteca {
+    padding:
+      24px 10px 35px;
+  }
+
+
+  .topo h1 {
+    font-size: 17px;
+  }
+
+
+  .separador {
+    margin: 0 5px;
+  }
+
+
+  .coluna-biblioteca {
+    padding:
+      21px 14px 24px;
+  }
+
+
+  .titulo-coluna h2 {
+    font-size: 18px;
+  }
+
+
+  .item-relatorio {
+    min-height: 64px;
+
+    grid-template-columns:
+      38px minmax(0, 1fr) 20px;
+
+    padding: 10px;
+
+    gap: 10px;
+  }
+
+
+  .icone-pdf {
+    width: 36px;
+    height: 36px;
+  }
+
+
+  .modal-fundo {
+    padding: 12px;
+  }
+
+
+  .modal-cabecalho,
+  .modal-conteudo {
+    padding:
+      20px 18px;
+  }
+
+
+  .modal-acoes {
+    padding:
+      15px 18px;
+
+    flex-direction: column-reverse;
+  }
+
+
+  .botao-cancelar,
+  .botao-confirmar {
+    width: 100%;
+  }
+
+}
+
+/* =========================
+   AÇÕES DOS RELATÓRIOS
+========================= */
+
+.item-relatorio {
+  width: 100%;
+  min-height: 68px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+
+  align-items: stretch;
+
+  border: 1px solid var(--border-light);
+  border-radius: 9px;
+
+  background: var(--white);
+
+  overflow: hidden;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.item-relatorio:hover {
+  border-color: #BBD6FF;
+
+  background: #F8FBFF;
+
+  transform: none;
+
+  box-shadow:
+    0 5px 14px rgba(0, 28, 47, 0.055);
+}
+
+
+/* ÁREA DE VISUALIZAÇÃO */
+
+.area-abrir-relatorio,
+.area-aguardando {
+  width: 100%;
+
+  min-width: 0;
+
+  padding: 11px 14px;
+
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 12px;
+
+  border: none;
+
+  background: transparent;
+
+  text-align: left;
+}
+
+
+.area-abrir-relatorio {
+  color: var(--navy);
+
+  cursor: pointer;
+}
+
+
+/* BOTÃO DOWNLOAD */
+
+.botao-download-item {
+  width: 44px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-left: 1px solid var(--border-light);
+
+  background: transparent;
+
+  color: #98A2B3;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+.botao-download-item svg {
+  width: 18px;
+  height: 18px;
+}
+
+
+.botao-download-item:hover {
+  background: var(--soft-blue);
+
+  color: var(--blue);
+}
+
+
+/* AGUARDANDO */
+
+.area-aguardando {
+  cursor: default;
+}
+
+
+.status-aguardando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #F0A000;
+
+  font-size: 27px;
+
+  line-height: 1;
+}
+
+/* =========================
+   BOTÕES SEM MOVIMENTO
+========================= */
+
+.botao-adicionar:hover,
+.botao-confirmar:hover:not(:disabled),
+.botao-selecionar-pdf:hover,
+.botao-download-item:hover,
+.botao-neon:hover:not(:disabled),
+.botao-visualizar:hover,
+.botao-download:hover {
+  transform: none;
+}
+
+.botao-adicionar:active,
+.botao-confirmar:active:not(:disabled),
+.botao-selecionar-pdf:active,
+.botao-download-item:active,
+.botao-neon:active:not(:disabled),
+.botao-visualizar:active,
+.botao-download:active {
+  transform: none;
+}
