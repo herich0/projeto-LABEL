@@ -1,0 +1,17 @@
+# Contexto do Projeto: Plataforma RH Santa Maria
+Sistema unificado combinando a ferramenta Socrates (GenAI) e o motor L.A.B.E.L. (ETL).
+
+## Arquitetura
+- /frontend: React, Vite, TypeScript, Recharts (Gráficos), Autenticação JWT via localStorage.
+- /backend-node: Node.js, Express, MySQL2, Multer (Uploads), TSX.
+- /motor-label: Python, Tesseract OCR, Regex, Pandas (Extração de laudos PDF).
+- Infraestrutura: Docker Compose orquestrando PostgreSQL (Socrates) e MySQL (L.A.B.E.L.).
+
+## Integração Principal
+O Node.js recebe PDFs do frontend, salva na pasta `/motor-label/entrada`, invoca o Python via `child_process` para rodar o OCR, lê os resultados persistidos no MySQL (`label_db`) e devolve ao React.
+
+## Regras de Código (MUITO IMPORTANTE)
+- Responda apenas com o código exato e completo que deve ser substituído.
+- Nunca deixe comentários no meio do código explicando as mudanças.
+- Mantenha o estilo de tipagem estrita no TypeScript.
+- Para requisições HTTP no frontend, sempre inclua o cabeçalho Authorization: Bearer <token>.
